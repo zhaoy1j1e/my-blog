@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.myblog.mapper.ArticleMapper">
+    <resultMap id="ArticleResultMap" type="com.myblog.entity.Article">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="content" property="content"/>
+        <result column="cover_image" property="cover_image"/>
+        <result column="user_id" property="user_id"/>
+        <result column="view" property="view"/>
+        <result column="likes" property="likes"/>
+        <result column="is_published" property="is_published"/>
+        <result column="published_at" property="published_at"/>
+        <result column="created_at" property="created_at"/>
+        <result column="updated_at" property="updated_at"/>
+    </resultMap>
+
+    <select id="getLastArticles"
+            parameterType="com.myblog.dto.ArticleCardQueryDTO"
+            resultType="com.myblog.vo.ArticleCardVO">
+        SELECT id, title, cover_image
+        FROM articles
+        ORDER BY created_at DESC
+        LIMIT #{queryLimit}
+    </select>
+
+    <select id="getArticleBO"
+            parameterType="com.myblog.dto.ArticleQueryDTO"
+            resultType="com.myblog.bo.ArticleBO">
+        SELECT articles.id, title, view,
+        likes, content, published_at, username FROM articles
+        LEFT JOIN public.users u on articles.user_id = u.id
+        <where>
+            <if test="id != null">
+                AND articles.id = #{id}
+            </if>
+            <if test="articleName != null and articleName != '' ">
+                AND title LIKE CONCAT('%', #{articleName}, '%')
+            </if>
+            <if test="userId != null">
+                AND user_id = #{userId}
+            </if>
+            <if test="createdAt != null">
+                AND articles.created_at = #{createdAt}
+            </if>
+        </where>
+    </select>
+
+    <select id="getCategoryBO"
+            parameterType="com.myblog.dto.ArticleQueryDTO"
+            resultType="com.myblog.bo.CategoryBO">
+        SELECT categories.name, categories.decription FROM articles
+        LEFT JOIN public.article_category ON articles.id = article_category.article_id
+        LEFT JOIN public.categories ON article_category.category_id = categories.id
+        <where>
+            <if test="id != null">
+                AND articles.id = #{id}
+            </if>
+            <if test="articleName != null and articleName != '' ">
+                AND title LIKE CONCAT('%', #{articleName}, '%')
+            </if>
+            <if test="userId != null">
+                AND user_id = #{userId}
+            </if>
+            <if test="createdAt != null">
+                AND articles.created_at = #{createdAt}
+            </if>
+        </where>
+    </select>
+
+    <select id="getArticleMediaBO"
+            parameterType="com.myblog.dto.ArticleQueryDTO"
+            resultType="com.myblog.bo.MediaBO">
+        SELECT article_media.file_name, article_media.file_path,
+        article_media.file_hash, article_media.file_size,
+        article_media.media_type, article_media.created_at
+        FROM articles
+        LEFT JOIN public.article_media_connect ON articles.id = article_media_connect.article_id
+        LEFT JOIN public.article_media ON article_media_connect.uuid = article_media.uuid
+        <where>
+            <if test="id != null">
+                AND articles.id = #{id}
+            </if>
+            <if test="articleName != null and articleName != '' ">
+                AND title LIKE CONCAT('%', #{articleName}, '%')
+            </if>
+            <if test="userId != null">
+                AND user_id = #{userId}
+            </if>
+            <if test="createdAt != null">
+                AND articles.created_at = #{createdAt}
+            </if>
+        </where>
+    </select>
+
+    <select id="getArticleTagBO"
+            parameterType="com.myblog.dto.ArticleQueryDTO"
+            resultType="com.myblog.bo.TagBO">
+        SELECT tags.name FROM articles
+        LEFT JOIN public.article_tag ON articles.id = article_tag.article_id
+        LEFT JOIN public.tags ON article_tag.tag_id = tags.id
+        <where>
+            <if test="id != null">
+                AND articles.id = #{id}
+            </if>
+            <if test="articleName != null and articleName != '' ">
+                AND title LIKE CONCAT('%', #{articleName}, '%')
+            </if>
+            <if test="userId != null">
+                AND user_id = #{userId}
+            </if>
+            <if test="createdAt != null">
+                AND articles.created_at = #{createdAt}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,19 @@
+# 通用忽略
+.idea/
+.vscode/
+*.log
+.DS_Store
+resource/media/
+resource/temp/
+
+# 前端忽略
+front/node_modules/
+front/dist/
+front/.env
+front/package-lock.json
+
+# 后端忽略
+backend/target/
+backend/.mvn/
+backend/logs/
+backend/*.jar

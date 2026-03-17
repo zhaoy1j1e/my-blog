@@ -1,0 +1,100 @@
+spring:
+  application:
+    name: myblog-backend
+
+  data:
+    redis:
+      host: localhost # Redis地址
+      port: 6379
+      password: # 无密码则留空
+      database: 1 # 缓存分片用DB0
+      lettuce:
+        pool:
+          max-active: 20 # 连接池最大连接数
+          max-idle: 10 # 最大空闲连接
+          min-idle: 5 # 最小空闲连接
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/myblog
+    username: postgres
+    password: 123456
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+    serialization:
+      write-dates-as-timestamps: false
+
+  servlet:
+    multipart:
+      max-file-size: 5GB
+      max-request-size: 5GB
+      enabled: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /myblog
+  tomcat:
+    threads:
+      max: 200
+      min-spare: 50
+    connection-timeout: 30000
+    max-connections: 10000
+
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+logging:
+  level:
+    root: INFO
+    com.myblog: DEBUG
+    com.baomidou.mybatisplus: DEBUG
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n'
+    file: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n'
+  file:
+    name: logs/myblog.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30
+      total-size-cap: 1GB
+
+sa-token:
+  token-name: token
+  timeout: 1800
+  active-timeout: 300
+  is-concurrent: true   # 同一账号多地登录
+
+
+blog:
+  file:
+    root-path: C:/Users/11858/Desktop/MyBlog/backend/assert/media/
+    temp-path: C:/Users/11858/Desktop/MyBlog/backend/assert/temp/
+    chunk-size: 1048576 # 分片大小
+    cache-expire-minutes: 30 # redis缓存过期时间
+  thread:
+    pool:
+      core-size: 5 # 核心线程数
+      max-size: 10 # 最大线程数
+      queue-capacity: 20 # 队列大小
+      keep-alive-seconds: 60 # 空闲时间
