@@ -88,8 +88,8 @@ sa-token:
 
 blog:
   file:
-    root-path: C:/Users/11858/Desktop/MyBlog/backend/assert/media/
-    temp-path: C:/Users/11858/Desktop/MyBlog/backend/assert/temp/
+    root-path: A:/my-blog/resource/media/
+    temp-path: A:/my-blog/resource/temp/
     chunk-size: 1048576 # 分片大小
     cache-expire-minutes: 30 # redis缓存过期时间
   thread:
