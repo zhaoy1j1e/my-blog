@@ -13,9 +13,19 @@ public class SaTokenUtil {
         return token;
     }
 
+    public static String generateToken(Long userId) {
+        StpUtil.login(userId);
+        return StpUtil.getTokenValue();
+    }
+
     public static void invalidWsToken(String token) {
         if (SaFoxUtil.isNotEmpty(token)) {
             StpUtil.logoutByTokenValue(token);
         }
     }
+
+    public static void logout() {
+        StpUtil.logout();
+    }
+
 }

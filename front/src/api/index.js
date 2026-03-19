@@ -1,4 +1,4 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/myblog'
 
 class ApiClient {
   constructor(baseURL) {
@@ -7,12 +7,25 @@ class ApiClient {
 
   async request(endpoint, options = {}) {
     const url = `${this.baseURL}${endpoint}`
+    
+    // 获取本地存储的 token
+    const token = localStorage.getItem('token')
+    
+    // 组装 headers
+    const headers = {
+      'Content-Type': 'application/json',
+      ...options.headers
+    }
+    
+    // 如果有 token，则在请求头中携带凭证 (可以根据后端要求修改 Header Key, 比如 'Authorization' 配合 'Bearer ')
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`
+      // 或者如果后端使用的是自定义 Header, 例如: headers['token'] = token
+    }
+
     const config = {
-      headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-      },
-      ...options
+      ...options,
+      headers
     }
 
     try {
@@ -79,6 +92,7 @@ export const api = {
   },
   
   user: {
+    login: (data) => apiClient.post('/login', data),
     getProfile: () => apiClient.get('/user/profile'),
     logout: () => apiClient.post('/user/logout')
   }

@@ -7,7 +7,7 @@ import lombok.Data;
 
 import java.sql.Timestamp;
 
-@TableName(value = "user")
+@TableName(value = "users")
 @Data
 public class User {
 

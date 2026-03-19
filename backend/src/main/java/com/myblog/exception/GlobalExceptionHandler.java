@@ -1,5 +1,6 @@
 package com.myblog.exception;
 
+import cn.dev33.satoken.exception.NotLoginException;
 import com.myblog.common.Result;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.BindException;
@@ -44,5 +45,11 @@ public class GlobalExceptionHandler {
     public Result<Void> handleException(Exception e) {
         log.error("系统异常: ", e);
         return Result.error(500, "系统繁忙，请稍后重试");
+    }
+
+    @ExceptionHandler(NotLoginException.class)
+    public Result<Void> handleNotLoginException(NotLoginException e) {
+        log.error("请先登录!", e);
+        return Result.error(401, e.getMessage());
     }
 }
